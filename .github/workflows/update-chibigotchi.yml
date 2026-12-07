@@ -1,0 +1,45 @@
+name: Actualizar ChibiGotchi
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: KamiKeys/ChibiGotchi
+          path: .chibigotchi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generar SVGs segun actividad
+        working-directory: .chibigotchi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          GOTCHI_DEVICE: pocket
+        run: |
+          GOTCHI_LANG=es GOTCHI_OUTPUT=../assets/chibi-es.svg node src/update.mjs
+          GOTCHI_LANG=en GOTCHI_OUTPUT=../assets/chibi-en.svg node src/update.mjs
+
+      - name: Limpiar directorio temporal
+        run: rm -rf .chibigotchi
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/chibi-es.svg assets/chibi-en.svg
+          git diff --cached --quiet || git commit -m "chore: actualiza estado de ChibiGotchi"
+          git push
