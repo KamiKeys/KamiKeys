@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/title-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/title-light.svg" />
-  <img src="./assets/title-dark.svg" alt="Hey! Javier por aquí" height="40" />
+  <img src="./assets/title-dark.svg" alt="Hey! Javier por aquí 🎐" height="42" />
 </picture>
 
 <br /><br />
