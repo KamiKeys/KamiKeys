@@ -1,12 +1,6 @@
 <img align="right" width="248" src="./assets/chibi-es.svg" alt="ChibiGotchi" />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/title-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/title-light.svg" />
-  <img src="./assets/title-dark.svg" alt="Hey! Javier por aquí 🎐" height="42" />
-</picture>
-
-<br /><br />
+### Hey! Javier por aquí 🎐
 
 Apasionado de las novedades y mejoras tecnológicas (siempre probando lo último que sale).  
 Aquí creo, experimento y pruebo mis ideas.  
