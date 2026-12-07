@@ -1,0 +1,42 @@
+name: Actualizar GrooveCard
+
+on:
+  push:
+    paths:
+      - 'track.json'
+      - 'assets/cover.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: KamiKeys/GrooveCard
+          path: .groovecard
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Generar tarjetas musicales
+        run: |
+          node .groovecard/src/render.mjs --config track.json --heading-color "#e6edf3" --output assets/now-playing-dark.svg
+          node .groovecard/src/render.mjs --config track.json --heading-color "#1f2328" --output assets/now-playing-light.svg
+
+      - name: Limpiar directorio temporal
+        run: rm -rf .groovecard
+
+      - name: Guardar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/now-playing-dark.svg assets/now-playing-light.svg
+          git diff --cached --quiet || git commit -m "chore: actualiza tarjeta musical con GrooveCard"
+          git push
